@@ -1,0 +1,1702 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap');
+
+/* =========================================
+   GLOBAL VARIABLES
+========================================= */
+
+:root {
+  --cream: #f3e5d0;
+  --choc: #512f24;
+  --muted: #80614f;
+  --pink: #d99bad;
+  --card: #fff9f0;
+  --caramel: #ead5c3;
+}
+
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--choc);
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* =========================================
+   PAGE BACKGROUND
+========================================= */
+
+.page-shell {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  padding: 28px 4.2vw 22px;
+
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    #fff1dc 0%,
+    #f3e5d0 47%,
+    #ead4bf 100%
+  );
+}
+
+/* Ambient background effects */
+
+.ambient {
+  position: absolute;
+  pointer-events: none;
+  filter: blur(65px);
+  border-radius: 50%;
+  opacity: 0.4;
+}
+
+.ambient-one {
+  width: 270px;
+  height: 270px;
+  background: #e9b9a2;
+  top: 12%;
+  left: 34%;
+}
+
+.ambient-two {
+  width: 240px;
+  height: 240px;
+  background: #f5d5ce;
+  right: -90px;
+  bottom: 8%;
+}
+
+/* =========================================
+   HEADER AND NAVIGATION
+========================================= */
+
+.topbar {
+  height: 82px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  position: relative;
+  z-index: 4;
+}
+
+/* Brand logo */
+
+.brand {
+  text-decoration: none;
+  color: var(--choc);
+  display: flex;
+  flex-direction: column;
+}
+
+.brand > span {
+  font-family: 'Playfair Display', serif;
+  font-size: 51px;
+  line-height: 0.85;
+  letter-spacing: -3px;
+}
+
+.brand-heart {
+  color: var(--pink);
+  font-family: serif;
+  font-size: 32px;
+  vertical-align: top;
+  display: inline-block;
+  transform: translate(2px, -8px);
+}
+
+.brand small {
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin: 11px 0 0 3px;
+}
+
+/* Desktop navigation */
+
+.topbar nav {
+  display: flex;
+  gap: 34px;
+  padding-top: 12px;
+}
+
+.topbar nav a {
+  font-size: 14px;
+  text-decoration: none;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.topbar nav a:hover {
+  color: var(--pink);
+}
+
+/* Primary navigation button */
+
+.enjoy {
+  margin-top: 0;
+  padding: 12px 25px;
+  border-radius: 30px;
+  background: #df8e9c;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  box-shadow: 0 7px 18px #c9828a30;
+}
+
+.enjoy span {
+  font-size: 18px;
+  margin-left: 5px;
+}
+
+/* Mobile navigation button */
+
+.mobile-menu {
+  display: none;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.3fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  min-height: 500px;
+  max-width: 1440px;
+
+  margin: 5px auto 0;
+}
+
+/* Introduction */
+
+.intro {
+  padding: 0 0 18px;
+  z-index: 2;
+  min-width: 0;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #8a6752;
+  font-weight: 600;
+  margin: 0 0 22px;
+}
+
+.intro h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(44px, 5vw, 70px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -2.5px;
+  margin: 0;
+}
+
+.pink-dot {
+  color: var(--pink);
+}
+
+/* Decorative heart */
+
+.heart-doodle {
+  font-family: serif;
+  color: var(--pink);
+  font-size: 54px;
+  line-height: 0.9;
+  margin: 4px 0 15px 40%;
+  transform: rotate(-12deg);
+}
+
+/* Introduction description */
+
+.intro-copy {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* =========================================
+   MOUSE ROTATION HINT
+========================================= */
+
+.drag-hint {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 36px;
+  color: #80614f;
+  font-size: 14px;
+}
+
+/* Custom SVG mouse icon */
+
+.drag-hint .mouse-icon {
+  display: block;
+  width: 48px;
+  height: 40px;
+
+  padding: 0;
+  border: none;
+  border-radius: 0;
+
+  flex-shrink: 0;
+  color: #94735b;
+
+  animation: mouseHint 3s ease-in-out infinite;
+}
+
+/* Subtle horizontal mouse animation */
+
+@keyframes mouseHint {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-3px);
+  }
+
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+/* =========================================
+   INTERACTIVE 3D SHOWCASE
+========================================= */
+
+.showcase {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 490px;
+  min-width: 0;
+
+  isolation: isolate;
+
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Three.js canvas */
+
+.showcase canvas {
+  position: absolute !important;
+  inset: 0;
+  z-index: 2;
+
+  cursor: grab;
+  touch-action: none;
+
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+
+  outline: none;
+}
+
+.showcase canvas:active {
+  cursor: grabbing;
+}
+
+/* =========================================
+   SHOWCASE DECORATIONS
+========================================= */
+
+/* Decorative orbital rings */
+
+.orbit {
+  position: absolute;
+  border: 1px solid #fff9e9;
+  border-radius: 50%;
+
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.orbit-a {
+  width: 108%;
+  height: 38%;
+  transform: rotate(-18deg);
+}
+
+.orbit-b {
+  width: 82%;
+  height: 76%;
+  transform: rotate(38deg);
+  opacity: 0.28;
+}
+
+/* Soft shadow below the 3D model */
+
+.shadow-ellipse {
+  position: absolute;
+
+  width: 45%;
+  height: 8%;
+  bottom: 15%;
+
+  border-radius: 50%;
+  background: #805b4230;
+  filter: blur(17px);
+
+  pointer-events: none;
+}
+
+/* Showcase caption */
+
+.scene-caption {
+  position: absolute;
+  bottom: 5%;
+  z-index: 3;
+
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #9d806b;
+
+  pointer-events: none;
+}
+
+/* Decorative sparkles */
+
+.sparkle {
+  position: absolute;
+  color: #fff9ed;
+  font-size: 22px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.sparkle-a {
+  top: 13%;
+  right: 18%;
+}
+
+.sparkle-b {
+  bottom: 20%;
+  left: 17%;
+  font-size: 16px;
+}
+
+/* Loading state */
+
+.scene-loading {
+  color: #8a6752;
+  font-size: 13px;
+}
+
+/* =========================================
+   PRODUCT INFORMATION
+========================================= */
+
+.product-copy {
+  padding: 0 0 0 20px;
+  z-index: 2;
+  min-width: 0;
+}
+
+.product-copy .eyebrow {
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+}
+
+.product-copy h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(37px, 4vw, 55px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -1.8px;
+
+  margin: 0 0 22px;
+}
+
+/* Product description */
+
+.description {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--muted);
+
+  max-width: 245px;
+  margin: 0 0 32px;
+}
+
+/* Product details button */
+
+.details-button {
+  border: 1px solid #805c47;
+  border-radius: 40px;
+
+  background: transparent;
+  color: var(--choc);
+
+  padding: 14px 24px;
+
+  font: 500 14px 'DM Sans', sans-serif;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.details-button:hover {
+  background: var(--choc);
+  color: #fff8ed;
+}
+
+.details-button span {
+  font-size: 19px;
+  margin-left: 10px;
+}
+
+/* Expandable ingredients panel */
+
+.ingredients-pop {
+  max-width: 260px;
+
+  margin-top: 17px;
+  padding: 14px 16px;
+
+  border-radius: 14px;
+  background: #fff9f0b8;
+  border: 1px solid #e7d3bd;
+
+  font-size: 12px;
+  line-height: 1.6;
+
+  overflow: hidden;
+}
+
+.ingredients-pop p {
+  margin: 5px 0 0;
+  color: var(--muted);
+}
+
+/* =========================================
+   FLAVOR SELECTOR
+========================================= */
+
+.flavour-selector {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 35px;
+
+  margin: 15px auto 0;
+  max-width: 950px;
+}
+
+.flavour-list {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 35px;
+}
+
+/* Individual flavor option */
+
+.flavour-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  min-width: 155px;
+
+  padding: 0;
+  border: none;
+
+  background: transparent;
+  color: inherit;
+
+  cursor: pointer;
+}
+
+/* =========================================
+   PRODUCT THUMBNAILS
+========================================= */
+
+.mini-stage {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  width: 170px;
+  height: 155px;
+
+  border-radius: 0;
+  overflow: visible;
+
+  transition: transform 0.35s ease;
+}
+
+/* Product thumbnail images */
+
+.mini-stage .mini-product-image {
+  position: absolute;
+
+  width: 125px !important;
+  height: 125px !important;
+
+  max-width: 85%;
+
+  left: 50%;
+  bottom: 17px;
+
+  transform: translateX(-50%);
+
+  object-fit: contain;
+  margin: 0;
+
+  z-index: 3;
+  pointer-events: none;
+
+  filter: drop-shadow(
+    0 5px 5px rgba(93, 53, 30, 0.18)
+  );
+
+  transition: transform 0.3s ease;
+}
+
+/* Chocolate thumbnail size adjustment */
+
+.mini-chocolate .mini-product-image {
+  width: 95px !important;
+  height: 95px !important;
+  bottom: 22px;
+}
+
+/* =========================================
+   PRODUCT DISPLAY PLATFORMS
+========================================= */
+
+.mini-stage::after {
+  content: '';
+
+  position: absolute;
+
+  width: 150px;
+  height: 30px;
+
+  bottom: 4px;
+  left: 50%;
+
+  transform: translateX(-50%);
+  border-radius: 50%;
+
+  background: linear-gradient(
+    180deg,
+    #fff1dc 0%,
+    #ead0ae 45%,
+    #d4ad86 100%
+  );
+
+  border: 1px solid #fff2de;
+
+  box-shadow:
+    0 7px 10px rgba(100, 60, 30, 0.13),
+    inset 0 2px 4px rgba(255, 255, 255, 0.6);
+
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* =========================================
+   SELECTED FLAVOR HIGHLIGHT
+========================================= */
+
+/* Glowing selection ring */
+
+.flavour-option.selected .mini-stage::before {
+  content: '';
+
+  position: absolute;
+
+  width: 145px;
+  height: 145px;
+
+  bottom: 10px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  border: 1.5px solid #fff8e7;
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 15px rgba(255, 247, 224, 0.65),
+    inset 0 0 10px rgba(255, 247, 224, 0.2);
+
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Selected thumbnail animation */
+
+.flavour-option.selected .mini-stage {
+  transform: translateY(-4px) scale(1.04);
+}
+
+/* Thumbnail hover animation */
+
+.flavour-option:hover .mini-product-image {
+  transform: translate(-50%, -4px);
+}
+
+/* =========================================
+   FLAVOR LABELS
+========================================= */
+
+.flavour-pill {
+  position: relative;
+  z-index: 5;
+
+  min-width: 150px;
+
+  padding: 11px 20px;
+  margin-top: 2px;
+
+  border-radius: 30px;
+
+  background: linear-gradient(
+    135deg,
+    #815238,
+    #603622
+  );
+
+  color: #fff8ef;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.flavour-option.selected .flavour-pill {
+  background: #59321f;
+
+  box-shadow:
+    0 5px 15px rgba(89, 50, 31, 0.2);
+}
+
+/* =========================================
+   PREMIUM NAVIGATION ARROWS
+========================================= */
+
+.flavour-selector .arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  padding: 0;
+  flex: 0 0 48px;
+
+  border: 1px solid rgba(128, 97, 79, 0.65);
+  border-radius: 50%;
+
+  background: transparent;
+  color: #765542;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* SVG arrow icon */
+
+.flavour-selector .arrow svg {
+  display: block;
+
+  width: 22px;
+  height: 22px;
+
+  flex-shrink: 0;
+
+  transition: transform 0.3s ease;
+}
+
+/* Navigation button hover effect */
+
+.flavour-selector .arrow:hover {
+  background: #70452f;
+  color: #fff8ef;
+
+  transform: scale(1.06);
+
+  box-shadow:
+    0 5px 15px rgba(112, 69, 47, 0.15);
+}
+
+/* Navigation button press effect */
+
+.flavour-selector .arrow:active {
+  transform: scale(0.95);
+}
+
+/* Directional arrow animations */
+
+.arrow-left:hover svg {
+  transform: translateX(-2px);
+}
+
+.arrow-right:hover svg {
+  transform: translateX(2px);
+}
+
+/* Keyboard focus indicator */
+
+.flavour-selector .arrow:focus-visible,
+.flavour-option:focus-visible,
+.details-button:focus-visible,
+.mobile-menu:focus-visible,
+.enjoy:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   PROGRESS INDICATOR
+========================================= */
+
+.progress-track {
+  position: relative;
+  z-index: 2;
+
+  height: 4px;
+  width: 290px;
+
+  background: #ddc4aa;
+  border-radius: 9px;
+
+  margin: 31px auto 26px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #d98d9b;
+  border-radius: 9px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  justify-content: space-between;
+
+  color: #a08069;
+  font-size: 9px;
+  letter-spacing: 2px;
+
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN - TABLET
+========================================= */
+
+@media (max-width: 950px) {
+
+  /* Page layout */
+
+  .page-shell {
+    padding: 22px 5vw;
+  }
+
+  .hero {
+    grid-template-columns:
+      minmax(0, 0.85fr)
+      minmax(0, 1.15fr);
+
+    min-height: 500px;
+  }
+
+  /* Introduction */
+
+  .intro {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  /* Interactive showcase */
+
+  .showcase {
+    grid-column: 2;
+    grid-row: 1;
+    height: 430px;
+  }
+
+  /* Product information */
+
+  .product-copy {
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    text-align: center;
+    padding: 0 0 20px;
+  }
+
+  .product-copy .description {
+    margin: 0 auto 20px;
+    max-width: 420px;
+  }
+
+  .ingredients-pop {
+    margin: 14px auto;
+  }
+
+  /* Navigation */
+
+  .topbar nav {
+    gap: 18px;
+  }
+
+  .topbar nav a {
+    font-size: 12px;
+  }
+
+  /* Flavor selector */
+
+  .flavour-selector {
+    gap: 15px;
+    margin-top: 0;
+  }
+
+  .flavour-list {
+    gap: 15px;
+  }
+
+  .flavour-option {
+    min-width: 130px;
+  }
+
+  /* Product thumbnails */
+
+  .mini-stage {
+    width: 140px;
+    height: 130px;
+  }
+
+  .mini-stage .mini-product-image {
+    width: 110px !important;
+    height: 110px !important;
+    bottom: 14px;
+  }
+
+  /* Chocolate thumbnail */
+
+  .mini-chocolate .mini-product-image {
+    width: 84px !important;
+    height: 84px !important;
+    bottom: 18px;
+  }
+
+  /* Display platforms */
+
+  .mini-stage::after {
+    width: 125px;
+    height: 25px;
+  }
+
+  /* Selection ring */
+
+  .flavour-option.selected .mini-stage::before {
+    width: 120px;
+    height: 120px;
+  }
+
+  /* Flavor labels */
+
+  .flavour-pill {
+    min-width: 125px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN - MOBILE
+========================================= */
+
+@media (max-width: 620px) {
+
+  /* Page layout */
+
+  .page-shell {
+    padding: 18px 19px 20px;
+  }
+
+  /* Header */
+
+  .topbar {
+    height: 66px;
+    align-items: flex-start;
+  }
+
+  .brand > span {
+    font-size: 43px;
+  }
+
+  .brand small {
+    font-size: 8px;
+    letter-spacing: 2px;
+    margin-top: 8px;
+  }
+
+  /* Hide desktop navigation */
+
+  .topbar nav,
+  .enjoy {
+    display: none;
+  }
+
+  /* Mobile navigation button */
+
+  .mobile-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #b18d75;
+    background: #fff7eb80;
+
+    border-radius: 50%;
+
+    width: 39px;
+    height: 39px;
+
+    padding: 0;
+
+    color: var(--choc);
+    font-size: 17px;
+
+    cursor: pointer;
+  }
+
+  /* Hero layout */
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 0;
+    margin-top: 17px;
+  }
+
+  /* Introduction */
+
+  .intro {
+    text-align: center;
+    padding: 0;
+  }
+
+  .intro .eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+  }
+
+  .intro h1 {
+    font-size: clamp(36px, 11vw, 47px);
+    line-height: 1.03;
+  }
+
+  .heart-doodle {
+    font-size: 37px;
+    margin: 0 0 4px 48%;
+  }
+
+  .intro-copy {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  /* Mouse rotation hint */
+
+  .drag-hint {
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 12px;
+  }
+
+  .drag-hint .mouse-icon {
+    width: 38px;
+    height: 32px;
+  }
+
+  /* Interactive 3D showcase */
+
+  .showcase {
+    width: 100%;
+    height: 340px;
+    margin-top: 0;
+  }
+
+  .scene-caption {
+    font-size: 7px;
+    bottom: 2%;
+  }
+
+  /* Product information */
+
+  .product-copy {
+    padding: 0 0 15px;
+  }
+
+  .product-copy .eyebrow {
+    font-size: 9px;
+    margin-bottom: 8px;
+  }
+
+  .product-copy h2 {
+    font-size: 37px;
+    margin-bottom: 10px;
+  }
+
+  .description {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 15px !important;
+  }
+
+  .details-button {
+    padding: 11px 20px;
+    font-size: 13px;
+  }
+
+  /* Flavor selector */
+
+  .flavour-selector {
+    gap: 5px;
+    width: 100%;
+    margin-top: 15px;
+  }
+
+  .flavour-list {
+    flex: 1;
+    min-width: 0;
+
+    gap: 5px;
+
+    justify-content: space-around;
+  }
+
+  .flavour-option {
+    flex: 1;
+    min-width: 0;
+    width: 33.33%;
+    padding: 0;
+  }
+
+  /* Product thumbnail area */
+
+  .mini-stage {
+    width: 100%;
+    height: 95px;
+  }
+
+  /* Coconut and milk powder thumbnails */
+
+  .mini-stage .mini-product-image {
+    width: 80px !important;
+    height: 80px !important;
+
+    max-width: 95%;
+    bottom: 10px;
+  }
+
+  /* Chocolate thumbnail */
+
+  .mini-chocolate .mini-product-image {
+    width: 61px !important;
+    height: 61px !important;
+    bottom: 12px;
+  }
+
+  /* Display platforms */
+
+  .mini-stage::after {
+    width: 95%;
+    height: 18px;
+    bottom: 2px;
+  }
+
+  /* Selection ring */
+
+  .flavour-option.selected .mini-stage::before {
+    width: 85px;
+    height: 85px;
+
+    max-width: 110%;
+    bottom: 5px;
+  }
+
+  /* Flavor labels */
+
+  .flavour-pill {
+    min-width: 0;
+    width: 100%;
+
+    padding: 9px 3px;
+
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  /* Mobile navigation arrows */
+
+  .flavour-selector .arrow {
+    width: 30px;
+    height: 30px;
+
+    flex: 0 0 30px;
+  }
+
+  .flavour-selector .arrow svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  /* Progress indicator */
+
+  .progress-track {
+    width: 45%;
+    margin: 21px auto;
+  }
+
+  /* Footer */
+
+  footer {
+    font-size: 7px;
+    letter-spacing: 1px;
+    gap: 10px;
+  }
+
+  footer span:last-child {
+    text-align: right;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY - REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .drag-hint .mouse-icon {
+    animation: none;
+  }
+
+  .flavour-selector .arrow,
+  .flavour-selector .arrow svg,
+  .mini-stage,
+  .mini-stage .mini-product-image,
+  .flavour-pill,
+  .details-button {
+    transition: none;
+  }
+
+  .flavour-selector .arrow:hover,
+  .flavour-selector .arrow:active,
+  .flavour-selector .arrow:hover svg,
+  .flavour-option.selected .mini-stage {
+    transform: none;
+  }
+
+  .flavour-option:hover .mini-product-image {
+    transform: translateX(-50%);
+  }
+}
+
+/* =========================================
+   MOBILE FLAVOR SELECTOR REFINEMENT
+========================================= */
+
+@media (max-width: 620px) {
+
+  /* Main selector layout */
+
+  .flavour-selector {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    max-width: 420px;
+
+    gap: 0;
+    padding: 0;
+
+    margin: 24px auto 0;
+  }
+
+  /* Distribute all three flavors evenly */
+
+  .flavour-list {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    width: 100%;
+    flex: 1;
+
+    gap: 10px;
+  }
+
+  /* Individual flavor option */
+
+  .flavour-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 0;
+  }
+
+  /* Product thumbnail area */
+
+  .mini-stage {
+    width: 100%;
+    height: 105px;
+  }
+
+  /* Coconut and milk powder thumbnails */
+
+  .mini-stage .mini-product-image {
+    width: 85px !important;
+    height: 85px !important;
+
+    max-width: 95%;
+    bottom: 12px;
+  }
+
+  /* Chocolate thumbnail size adjustment */
+
+  .mini-chocolate .mini-product-image {
+    width: 65px !important;
+    height: 65px !important;
+
+    bottom: 15px;
+  }
+
+  /* Product display platforms */
+
+  .mini-stage::after {
+    width: 95%;
+    height: 20px;
+
+    bottom: 3px;
+  }
+
+  /* Selected flavor highlight */
+
+  .flavour-option.selected .mini-stage::before {
+    width: 90px;
+    height: 90px;
+
+    max-width: 100%;
+    bottom: 7px;
+  }
+
+  /* Comfortable flavor button spacing */
+
+  .flavour-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+
+    padding: 9px 10px;
+    margin-top: 8px;
+
+    border-radius: 24px;
+
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.3;
+
+    text-align: center;
+    white-space: normal;
+
+    overflow-wrap: normal;
+  }
+
+  /* Position navigation arrows above the labels */
+
+  .flavour-selector .arrow {
+    position: absolute;
+    top: 22px;
+
+    width: 28px;
+    height: 28px;
+
+    padding: 0;
+
+    z-index: 6;
+
+    background: var(--cream);
+  }
+
+  .flavour-selector .arrow-left {
+    left: -12px;
+  }
+
+  .flavour-selector .arrow-right {
+    right: -12px;
+  }
+
+  /* Navigation arrow icons */
+
+  .flavour-selector .arrow svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Progress indicator spacing */
+
+  .progress-track {
+    width: 45%;
+    margin: 26px auto;
+  }
+
+  /* Footer spacing */
+
+  footer {
+    margin-top: 10px;
+    padding-bottom: 12px;
+  }
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 360px) {
+
+  .flavour-list {
+    gap: 7px;
+  }
+
+  .flavour-pill {
+    padding: 8px 6px;
+    font-size: 10px;
+    min-height: 46px;
+  }
+
+  .flavour-selector .arrow {
+    width: 25px;
+    height: 25px;
+  }
+
+  .mini-stage {
+    height: 95px;
+  }
+}
+/* =========================================
+   MOBILE SHOWCASE SPACING
+========================================= */
+
+@media (max-width: 620px) {
+  .showcase {
+    margin-bottom: 28px;
+  }
+
+  .scene-caption {
+    bottom: 3%;
+    font-size: 8px;
+    letter-spacing: 2.5px;
+  }
+
+  .product-copy {
+    padding-top: 12px;
+  }
+
+  .product-copy .eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .product-copy h2 {
+    margin-bottom: 15px;
+  }
+
+  .product-copy .description {
+    padding: 0 12px;
+  }
+}
+
+
+/* =========================================
+   MOBILE SHOWCASE SPACING
+========================================= */
+
+@media (max-width: 620px) {
+  /* Space below the interactive 3D model */
+
+  .showcase {
+    margin-bottom: 28px;
+  }
+
+  /* Showcase caption */
+
+  .scene-caption {
+    bottom: 3%;
+    font-size: 8px;
+    letter-spacing: 2.5px;
+  }
+
+  /* Product information spacing */
+
+  .product-copy {
+    padding-top: 12px;
+  }
+
+  .product-copy .eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .product-copy h2 {
+    margin-bottom: 15px;
+  }
+
+  .product-copy .description {
+    padding: 0 12px;
+  }
+}
+
+/* =========================================
+   MOBILE DROPDOWN NAVIGATION
+========================================= */
+
+/* Hide mobile navigation on desktop */
+
+.mobile-navigation {
+  display: none;
+}
+
+@media (max-width: 620px) {
+  /* Mobile header stacking order */
+
+  .topbar {
+    position: relative;
+    z-index: 50;
+  }
+
+  /* Navigation toggle button */
+
+  .mobile-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+
+    border: 1px solid #b18d75;
+    border-radius: 50%;
+
+    background: transparent;
+    color: var(--choc);
+
+    cursor: pointer;
+
+    transition:
+      background 0.25s ease,
+      color 0.25s ease;
+  }
+
+  /* Navigation toggle icon */
+
+  .mobile-menu svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+
+  /* Active navigation toggle */
+
+  .mobile-menu.is-open {
+    background: var(--choc);
+    color: #fff8ef;
+  }
+
+  /* Dropdown navigation container */
+
+  .mobile-navigation {
+    display: flex;
+    flex-direction: column;
+
+    position: absolute;
+
+    top: 62px;
+    left: 0;
+    right: 0;
+
+    padding: 20px;
+
+    border: 1px solid #e3c9af;
+    border-radius: 20px;
+
+    background: #fff7eb;
+
+    box-shadow:
+      0 12px 35px rgba(81, 47, 36, 0.12);
+
+    z-index: 100;
+  }
+
+  /* Navigation links */
+
+  .mobile-navigation > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 15px 4px;
+
+    color: var(--choc);
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    border-bottom: 1px solid #ead5c3;
+
+    transition: color 0.2s ease;
+  }
+
+  /* Navigation link hover effect */
+
+  .mobile-navigation > a:hover {
+    color: #c9828a;
+  }
+
+  /* Navigation link arrows */
+
+  .mobile-navigation > a span {
+    font-size: 17px;
+    color: var(--muted);
+  }
+
+  /* Primary mobile navigation button */
+
+  .mobile-navigation > .mobile-enjoy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 18px;
+    padding: 13px 20px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: #df8e9c;
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    box-shadow:
+      0 5px 15px rgba(201, 130, 138, 0.18);
+
+    transition:
+      background 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  /* Primary button hover effect */
+
+  .mobile-navigation > .mobile-enjoy:hover {
+    background: #ce7e8c;
+    color: #ffffff;
+  }
+
+  /* Keyboard accessibility */
+
+  .mobile-menu:focus-visible,
+  .mobile-navigation > a:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 4px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY - REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu,
+  .mobile-navigation > a,
+  .mobile-navigation > .mobile-enjoy {
+    transition: none;
+  }
+}
