@@ -81,13 +81,13 @@ function createPowderTextures() {
     }
   }
 
-  function makeTexture(data: Uint8Array) {
-    const texture = new THREE.DataTexture(
-      data,
-      size,
-      size,
-      THREE.RGBAFormat
-    );
+  function makeTexture(data: Uint8Array<ArrayBuffer>) {
+  const texture = new THREE.DataTexture(
+    data,
+    size,
+    size,
+    THREE.RGBAFormat
+  );
 
     texture.wrapS = THREE.RepeatWrapping;
     texture.wrapT = THREE.RepeatWrapping;
