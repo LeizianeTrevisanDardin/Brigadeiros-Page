@@ -323,7 +323,7 @@ export default function Home() {
           <div className="heart-doodle">♡</div>
 
           <p className="intro-copy">
-            Happy Holidays to you and yor Family. <br />
+            Happy Holidays to you and your Family. <br />
             Discover the decadent brigadeiros
             <br />
             in an interactive 3D experience.
